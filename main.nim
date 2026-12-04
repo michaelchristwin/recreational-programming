@@ -1,3 +1,4 @@
+import asyncdispatch
 import server
 
 proc printSeq(s: seq, nprinted: int = -1) =
@@ -10,3 +11,4 @@ x = @[1, 2, 3, 4, 5, 6] # the @ turns the array into a sequence allocated on the
 printSeq(x,-2)
 
 
+waitFor serMain()

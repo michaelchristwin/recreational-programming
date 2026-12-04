@@ -10,7 +10,7 @@ proc headers(req: Request) {.async.} =
         response.add(&"{name}: {value}\n")
     await req.respond(Http200, response)
 
-proc main() {.async.} =
+proc serMain*() {.async.} =
     var server = newAsyncHttpServer()
     proc handler(req: Request) {.async.} =
         case req.url.path
@@ -21,5 +21,3 @@ proc main() {.async.} =
         else:
             await req.respond(Http404,"Not Found")
     waitFor server.serve(Port(8090), handler)
-
-waitFor main()
